@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEase – Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f0f11; --panel: #18181c; --border: #2a2a30;
+      --accent: #6c63ff; --accent-lt: #8b85ff;
+      --text: #f0f0f2; --muted: #888899;
+      --danger: #ff5e72; --success: #4ade80;
+    }
+    body {
+      min-height: 100vh; background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Inter', sans-serif; color: var(--text);
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px; opacity: 0.35; pointer-events: none;
+    }
+    body::after {
+      content: ''; position: fixed; top: -120px; left: 50%;
+      transform: translateX(-50%); width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(108,99,255,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .card {
+      position: relative; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 48px 44px 40px; width: 100%; max-width: 420px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 32px; right: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+    .logo-icon {
+      width: 36px; height: 36px; background: var(--accent);
+      border-radius: 10px; display: grid; place-items: center;
+    }
+    .logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+    .logo-text { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+    h1 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+    .field { margin-bottom: 18px; }
+    label {
+      display: block; font-size: 13px; font-weight: 500;
+      color: var(--muted); margin-bottom: 7px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap > svg {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; stroke: var(--muted); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+    }
+    input[type="email"], input[type="password"], input[type="text"] {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px 12px 40px;
+      color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(108,99,255,0.18); }
+    input::placeholder { color: #44444d; }
+    .eye-toggle {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; padding: 4px;
+      color: var(--muted); line-height: 0;
+    }
+    .eye-toggle svg {
+      width: 16px; height: 16px; stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 6px 0 26px;
+    }
+    .remember { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .remember input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent); padding: 0; border: none; box-shadow: none; }
+    .forgot { font-size: 13px; color: var(--accent-lt); text-decoration: none; }
+    .forgot:hover { text-decoration: underline; }
+    .error-msg {
+      display: none; background: rgba(255,94,114,0.1); border: 1px solid rgba(255,94,114,0.3);
+      color: var(--danger); font-size: 13px; border-radius: 8px;
+      padding: 10px 14px; margin-bottom: 18px;
+    }
+    .error-msg.show { display: block; }
+    .btn-login {
+      width: 100%; padding: 13px; background: var(--accent); color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+      border: none; border-radius: 10px; cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-login:hover { background: var(--accent-lt); }
+    .btn-login:active { transform: scale(0.98); }
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 24px 0; color: var(--muted); font-size: 12px;
+    }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .btn-guest {
+      width: 100%; padding: 12px; background: transparent; color: var(--muted);
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500;
+      border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-guest:hover { border-color: var(--muted); color: var(--text); }
+    .signup-row { text-align: center; margin-top: 24px; font-size: 13px; color: var(--muted); }
+    .signup-row a { color: var(--accent-lt); text-decoration: none; font-weight: 500; }
+    .signup-row a:hover { text-decoration: underline; }
+    .success-overlay {
+      display: none; flex-direction: column; align-items: center;
+      justify-content: center; gap: 14px; text-align: center; padding: 24px 0;
+    }
+    .success-overlay.show { display: flex; }
+    .form-body.hide { display: none; }
+    .check-circle {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(74,222,128,0.12); border: 2px solid var(--success);
+      display: grid; place-items: center;
+    }
+    .check-circle svg {
+      width: 28px; height: 28px; stroke: var(--success); fill: none;
+      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .success-title { font-family: 'Syne', sans-serif; font-size: 20px; color: var(--text); }
+    .success-sub { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 20 20"><path d="M3 2h14l-1.5 9H4.5L3 2zM7 17a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+    </div>
+    <span class="logo-text">ShopEase</span>
+  </div>
+
+  <div class="success-overlay" id="successOverlay">
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="success-title">Welcome back!</div>
+    <div class="success-sub" id="successSub">Redirecting to your dashboard…</div>
+  </div>
+
+  <div class="form-body" id="formBody">
+    <h1>Sign in</h1>
+    <p class="subtitle">Access your orders, wishlist & more.</p>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+        <button class="eye-toggle" type="button" onclick="togglePwd()" aria-label="Show password">
+          <svg id="eyeIcon" viewBox="0 0 24 24">
+            <path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="remember">
+        <input type="checkbox" id="remember"/> Remember me
+      </label>
+      <a class="forgot" href="#">Forgot password?</a>
+    </div>
+
+    <button class="btn-login" onclick="handleLogin()">Sign In</button>
+
+    <div class="divider">or</div>
+
+    <button class="btn-guest" onclick="guestLogin()">Continue as Guest</button>
+
+    <div class="signup-row">
+      Don't have an account? <a href="#">Create one</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEMO = { email: "user@shopease.com", pass: "password123" };
+
+  function showError(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+
+  function handleLogin() {
+    const email = document.getElementById('email').value.trim();
+    const pass  = document.getElementById('password').value;
+    document.getElementById('errorMsg').classList.remove('show');
+
+    if (!email || !pass) { showError("Please fill in both fields."); return; }
+
+    if (email === DEMO.email && pass === DEMO.pass) {
+      document.getElementById('formBody').classList.add('hide');
+      document.getElementById('successOverlay').classList.add('show');
+    } else {
+      showError("Invalid email or password. Hint: use user@shopease.com / password123");
+    }
+  }
+
+  function guestLogin() {
+    document.getElementById('formBody').classList.add('hide');
+    document.getElementById('successSub').textContent = "Continuing as guest…";
+    document.getElementById('successOverlay').classList.add('show');
+  }
+
+  function togglePwd() {
+    const inp = document.getElementById('password');
+    const icon = document.getElementById('eyeIcon');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20C5 20 1 12 1 12a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+    } else {
+      inp.type = 'password';
+      icon.innerHTML = `<path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>`;
+    }
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+</script>
+</body>
+</html>
